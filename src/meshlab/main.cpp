@@ -23,6 +23,8 @@
 #include <common/mlapplication.h>
 #include <common/GLExtensionsManager.h>
 #include <QMessageBox>
+#include <QTranslator>
+#include <QLibraryInfo>
 #include "mainwindow.h"
 #include <QGLFormat>
 #include <QString>
@@ -57,6 +59,29 @@ int main(int argc, char *argv[])
 	}
 
 	MeshLabApplication app(argc, argv);
+	// Traditional Chinese (Taiwan) main-interface translation.
+	// Filter/plugin names and parameter descriptions stay in English.
+	// Set the environment variable MESHLAB_LANG=en to keep English.
+	{
+		const QString lang = QString::fromLocal8Bit(qgetenv("MESHLAB_LANG"));
+		if (lang.isEmpty() || lang.startsWith("zh", Qt::CaseInsensitive)) {
+			static QTranslator translator;
+			const QStringList dirs = {
+				QCoreApplication::applicationDirPath() + "/translations",
+				QCoreApplication::applicationDirPath(),
+				QString(":/translations")};
+			for (const QString& dir : dirs) {
+				if (translator.load("meshlab_zh_TW", dir)) {
+					app.installTranslator(&translator);
+					break;
+				}
+			}
+			static QTranslator qtTranslator;
+			if (qtTranslator.load("qtbase_zh_TW",
+					QLibraryInfo::location(QLibraryInfo::TranslationsPath)))
+				app.installTranslator(&qtTranslator);
+		}
+	}
 	std::setlocale(LC_ALL, "C");
 	QLocale::setDefault(QLocale::C);
 	QCoreApplication::setOrganizationName(MeshLabApplication::organization());
@@ -123,15 +148,15 @@ int main(int argc, char *argv[])
 
 void handleCriticalError(const MLException& exc){
 
-	QString message = "MeshLab was not able to start.\n";
+	QString message = QCoreApplication::translate("main", "MeshLab was not able to start.\n");
 	if (QString::fromStdString(exc.what()).contains("GLEW initialization failed")){
-		message.append("Please check your Graphics drivers.\n");
+		message.append(QCoreApplication::translate("main", "Please check your Graphics drivers.\n"));
 	}
-	message.append("\nError: " + QString::fromStdString(exc.what()));
+	message.append(QCoreApplication::translate("main", "\nError: ") + QString::fromStdString(exc.what()));
 
 	QMessageBox messageBox(
 				QMessageBox::Critical,
-				"Critical Error",
+				QCoreApplication::translate("main", "Critical Error"),
 				message);
 	messageBox.addButton(QMessageBox::Ok);
 
@@ -139,7 +164,7 @@ void handleCriticalError(const MLException& exc){
 	bool openGLProblem = QString::fromStdString(exc.what()).contains("GLEW initialization failed");
 	QCheckBox *cb = nullptr;
 	if (openGLProblem) {
-		cb = new QCheckBox("Use CPU OpenGL and restart MeshLab");
+		cb = new QCheckBox(QCoreApplication::translate("main", "Use CPU OpenGL and restart MeshLab"));
 		messageBox.setCheckBox(cb);
 	}
 #endif //_WIN32
@@ -150,15 +175,15 @@ void handleCriticalError(const MLException& exc){
 	if (openGLProblem && cb->isChecked()) {
 		QMessageBox::StandardButton reply;
 		reply = QMessageBox::question(
-					nullptr, "Are you really sure?",
-					"By accepting, you are disabling hardware acceleration for MeshLab.\n\n"
+					nullptr, QCoreApplication::translate("main", "Are you really sure?"),
+					QCoreApplication::translate("main", "By accepting, you are disabling hardware acceleration for MeshLab.\n\n"
 					"Before proceeding, you should check the default graphic card you are "
 					"using (if a dedicated graphic card is available, be sure you are using "
 					"it instead of the integrated one) and if the drivers could be updated. "
 					"If none of there options are available, you can proceed disabling "
 					"hardware acceleration for MeshLab.\n\n"
 					"You can undo this operation by renaming the file 'opengl32.dll' to "
-					"'opengl32sw.dll' inside the MeshLab folder.",
+					"'opengl32sw.dll' inside the MeshLab folder."),
 					QMessageBox::No|QMessageBox::Yes, QMessageBox::No);
 		if (reply == QMessageBox::Yes) {
 			//start a new process "UseCPUOpenGL.exe" to copy opengl32.dll

@@ -116,7 +116,7 @@ void PluginInfoDialog::on_loadPluginsPushButton_clicked()
 #else
 	QString pluginFileFormat = "*MeshLab Plugin (*.so)";
 #endif
-	QStringList fileList = QFileDialog::getOpenFileNames(this, "Load Plugins", "", pluginFileFormat);
+	QStringList fileList = QFileDialog::getOpenFileNames(this, tr("Load Plugins"), "", pluginFileFormat);
 	PluginManager& pm = meshlab::pluginManagerInstance();
 	bool loadOk = false;
 	for (const QString& fileName : qAsConst(fileList)){
@@ -137,7 +137,7 @@ void PluginInfoDialog::on_loadPluginsPushButton_clicked()
 			loadOk = true;
 		}
 		catch(const MLException& e){
-			QMessageBox::warning(this, "Error while loading plugin", e.what());
+			QMessageBox::warning(this, tr("Error while loading plugin"), e.what());
 		}
 	}
 	if (loadOk){

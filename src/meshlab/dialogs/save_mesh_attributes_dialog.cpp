@@ -51,7 +51,7 @@ SaveMeshAttributesDialog::SaveMeshAttributesDialog(
 	vbox->addWidget(additionalParametersFrame);
 	ui->saveParBox->setLayout(vbox);
 	QFileInfo fi(m->fullName());
-	this->setWindowTitle("Choose Saving Options for: '"+ fi.baseName() +"'");
+	this->setWindowTitle(tr("Choose Saving Options for: '")+ fi.baseName() +"'");
 	// Show the additional parameters only for formats that have some.
 	if(additionalSaveParametrs.isEmpty()) {
 		ui->saveParBox->hide();
@@ -140,8 +140,8 @@ void SaveMeshAttributesDialog::on_listTextureName_itemDoubleClicked(QListWidgetI
 {
 	bool ok;
 	QString newtexture =
-		QInputDialog::getText(this, "New Texture Name",
-							  "Enter the new texture name:", QLineEdit::Normal,
+		QInputDialog::getText(this, tr("New Texture Name"),
+							  tr("Enter the new texture name:"), QLineEdit::Normal,
 							  item->text(), &ok);
 	//dialog.close();
 	if(ok && newtexture.size()>0 ) {

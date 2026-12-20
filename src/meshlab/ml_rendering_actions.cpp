@@ -71,14 +71,14 @@ MLRenderingBBoxAction::MLRenderingBBoxAction( QObject* parent)
     :MLRenderingAction(parent)
 {
     setIcon(QIcon(":/images/bbox.png"));
-    setText(QString("Bounding Box"));
+    setText(tr("Bounding Box"));
 }
 
 MLRenderingBBoxAction::MLRenderingBBoxAction( int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent)
 {
     setIcon(QIcon(":/images/bbox.png"));
-    setText(QString("Bounding Box"));
+    setText(tr("Bounding Box"));
 }
 
 void MLRenderingBBoxAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -108,14 +108,14 @@ MLRenderingPointsAction::MLRenderingPointsAction( QObject* parent)
     :MLRenderingAction(parent)
 {
     setIcon(QIcon(":/images/points.png"));
-    setText(QString("Points"));
+    setText(tr("Points"));
 }
 
 MLRenderingPointsAction::MLRenderingPointsAction( int meshid,QObject* parent)
     :MLRenderingAction(meshid, parent)
 {
     setIcon(QIcon(":/images/points.png"));
-    setText(QString("Points"));
+    setText(tr("Points"));
 }
 
 void MLRenderingPointsAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -137,14 +137,14 @@ MLRenderingWireAction::MLRenderingWireAction(QObject* parent)
     :MLRenderingAction(parent)
 {
     setIcon(QIcon(":/images/wire.png"));
-    setText(QString("Wireframe"));
+    setText(tr("Wireframe"));
 }
 
 MLRenderingWireAction::MLRenderingWireAction(int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent)
 {
     setIcon(QIcon(":/images/wire.png"));
-    setText(QString("Wireframe"));
+    setText(tr("Wireframe"));
 }
 
 void MLRenderingWireAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -174,14 +174,14 @@ MLRenderingSolidAction::MLRenderingSolidAction( QObject* parent )
     :MLRenderingAction(parent)
 {
     setIcon(QIcon(":/images/smooth.png"));
-    setText(QString("Fill"));
+    setText(tr("Fill"));
 }
 
 MLRenderingSolidAction::MLRenderingSolidAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
     setIcon(QIcon(":/images/smooth.png"));
-    setText(QString("Fill"));
+    setText(tr("Fill"));
 }
 
 void MLRenderingSolidAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -202,13 +202,13 @@ bool MLRenderingSolidAction::isRenderingDataEnabled( const MLRenderingData& rd )
 MLRenderingFauxEdgeWireAction::MLRenderingFauxEdgeWireAction( QObject* parent )
     :MLRenderingAction(parent)
 {
-    setText(QString("Edges Wireframe"));
+    setText(tr("Edges Wireframe"));
 }
 
 MLRenderingFauxEdgeWireAction::MLRenderingFauxEdgeWireAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText(QString("Edges Wireframe"));
+    setText(tr("Edges Wireframe"));
 }
 
 void MLRenderingFauxEdgeWireAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -242,14 +242,14 @@ bool MLRenderingFauxEdgeWireAction::isVisibleConditionValid( MeshModel* mm) cons
 MLRenderingPerFaceNormalAction::MLRenderingPerFaceNormalAction( QObject* parent)
     :MLRenderingAction(parent)
 {
-    setText(QString("Face"));
+    setText(tr("Face"));
 	setIcon(QIcon(":/images/flat.png"));
 }
 
 MLRenderingPerFaceNormalAction::MLRenderingPerFaceNormalAction( int meshid,QObject* parent)
     :MLRenderingAction(meshid, parent)
 {
-    setText(QString("Face"));
+    setText(tr("Face"));
 	setIcon(QIcon(":/images/flat.png"));
 }
 
@@ -278,14 +278,14 @@ bool MLRenderingPerFaceNormalAction::isVisibleConditionValid(MeshModel* mm) cons
 MLRenderingPerVertexNormalAction::MLRenderingPerVertexNormalAction(MLRenderingData::PRIMITIVE_MODALITY pm,QObject* parent)
     :MLRenderingAction(parent),_pm(pm)
 {
-    setText(QString("Vert"));
+    setText(tr("Vert"));
 	setIcon(QIcon(":/images/smooth.png"));
 }
 
 MLRenderingPerVertexNormalAction::MLRenderingPerVertexNormalAction(MLRenderingData::PRIMITIVE_MODALITY pm,int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent),_pm(pm)
 {
-    setText(QString("Vert"));
+    setText(tr("Vert"));
 	setIcon(QIcon(":/images/smooth.png"));
 }
 
@@ -319,13 +319,13 @@ bool MLRenderingPerVertexNormalAction::isVisibleConditionValid(MeshModel* mm) co
 MLRenderingPerVertTextCoordAction::MLRenderingPerVertTextCoordAction(MLRenderingData::PRIMITIVE_MODALITY pm,QObject* parent)
     :MLRenderingAction(-1,parent),_pm(pm)
 {
-    setText(QString("Enabled"));
+    setText(tr("Enabled"));
 }
 
 MLRenderingPerVertTextCoordAction::MLRenderingPerVertTextCoordAction(MLRenderingData::PRIMITIVE_MODALITY pm,int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent),_pm(pm)
 {
-    setText(QString("Enabled"));
+    setText(tr("Enabled"));
 }
 
 void MLRenderingPerVertTextCoordAction::switchPrimitive(MLRenderingData::PRIMITIVE_MODALITY pr)
@@ -356,14 +356,14 @@ bool MLRenderingPerVertTextCoordAction::isVisibleConditionValid( MeshModel* mm) 
 MLRenderingPerWedgeTextCoordAction::MLRenderingPerWedgeTextCoordAction(QObject* parent)
     :MLRenderingAction(parent)
 {
-	setText(QString("Wedge Text"));
+	setText(tr("Wedge Text"));
 	setIcon(QIcon(":/images/text_color.png"));
 }
 
 MLRenderingPerWedgeTextCoordAction::MLRenderingPerWedgeTextCoordAction(int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent)
 {
-	setText(QString("Wedge Text"));
+	setText(tr("Wedge Text"));
 	setIcon(QIcon(":/images/text_color.png"));
 }
 
@@ -390,13 +390,13 @@ bool MLRenderingPerWedgeTextCoordAction::isVisibleConditionValid( MeshModel* mm)
 MLRenderingDoubleLightingAction::MLRenderingDoubleLightingAction( QObject* parent)
     :MLRenderingAction(parent)
 {
-    setText(QString("Double"));
+    setText(tr("Double"));
 }
 
 MLRenderingDoubleLightingAction::MLRenderingDoubleLightingAction( int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent)
 {
-    setText(QString("Double"));
+    setText(tr("Double"));
 }
 
 void MLRenderingDoubleLightingAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -425,13 +425,13 @@ bool MLRenderingDoubleLightingAction::isRenderingDataEnabled( const MLRenderingD
 MLRenderingSingleLightingAction::MLRenderingSingleLightingAction(QObject* parent)
 	:MLRenderingAction(parent)
 {
-	setText(QString("Single"));
+	setText(tr("Single"));
 }
 
 MLRenderingSingleLightingAction::MLRenderingSingleLightingAction(int meshid, QObject* parent)
 	: MLRenderingAction(meshid, parent)
 {
-	setText(QString("Single"));
+	setText(tr("Single"));
 }
 
 void MLRenderingSingleLightingAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -460,13 +460,13 @@ bool MLRenderingSingleLightingAction::isRenderingDataEnabled(const MLRenderingDa
 MLRenderingFancyLightingAction::MLRenderingFancyLightingAction( QObject* parent)
     :MLRenderingAction(parent)
 {
-    setText(QString("Fancy"));
+    setText(tr("Fancy"));
 }
 
 MLRenderingFancyLightingAction::MLRenderingFancyLightingAction( int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent)
 {
-    setText(QString("Fancy"));
+    setText(tr("Fancy"));
 }
 
 void MLRenderingFancyLightingAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -496,16 +496,16 @@ MLRenderingNoShadingAction::MLRenderingNoShadingAction(MLRenderingData::PRIMITIV
     :MLRenderingAction(parent),_pm(pm)
 {
     //setIcon(QIcon(":/images/lighton.png"));
-    setText(QString("None")); 
-    setToolTip(QString("Light on/off"));
+    setText(tr("None")); 
+    setToolTip(tr("Light on/off"));
 }
 
 MLRenderingNoShadingAction::MLRenderingNoShadingAction(MLRenderingData::PRIMITIVE_MODALITY pm,int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent),_pm(pm)
 {
     //setIcon(QIcon(":/images/lighton.png"));
-    setText(QString("None")); 
-    setToolTip(QString("Light on/off"));
+    setText(tr("None")); 
+    setToolTip(tr("Light on/off"));
 }
 
 void MLRenderingNoShadingAction::switchPrimitive(MLRenderingData::PRIMITIVE_MODALITY pr)
@@ -581,13 +581,13 @@ bool MLRenderingNoShadingAction::isRenderingDataEnabled( const MLRenderingData& 
 MLRenderingFaceCullAction::MLRenderingFaceCullAction( QObject* parent)
     :MLRenderingAction(parent)
 {
-    setText(QString("Cull"));
+    setText(tr("Cull"));
 }
 
 MLRenderingFaceCullAction::MLRenderingFaceCullAction( int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent)
 {
-    setText(QString("Cull"));
+    setText(tr("Cull"));
 }
 
 void MLRenderingFaceCullAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -616,13 +616,13 @@ bool MLRenderingFaceCullAction::isRenderingDataEnabled( const MLRenderingData& r
 MLRenderingPerMeshColorAction::MLRenderingPerMeshColorAction(MLRenderingData::PRIMITIVE_MODALITY pm,QObject* parent)
     :MLRenderingAction(-1,parent),_pm(pm)
 {
-    setText(QString("Mesh"));  
+    setText(tr("Mesh"));  
 }
 
 MLRenderingPerMeshColorAction::MLRenderingPerMeshColorAction(MLRenderingData::PRIMITIVE_MODALITY pm,int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent),_pm(pm)
 {
-    setText(QString("Mesh"));
+    setText(tr("Mesh"));
 }
 
 void MLRenderingPerMeshColorAction::switchPrimitive(MLRenderingData::PRIMITIVE_MODALITY pr)
@@ -714,14 +714,14 @@ vcg::Color4b& MLRenderingPerMeshColorAction::getColor()
 MLRenderingPerVertexColorAction::MLRenderingPerVertexColorAction(MLRenderingData::PRIMITIVE_MODALITY pm,QObject* parent)
     :MLRenderingAction(-1,parent),_pm(pm)
 {
-    setText(QString("Vert"));
+    setText(tr("Vert"));
 	setIcon(QIcon(":/images/vert_color.png"));
 }
 
 MLRenderingPerVertexColorAction::MLRenderingPerVertexColorAction(MLRenderingData::PRIMITIVE_MODALITY pm,int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent),_pm(pm)
 {
-    setText(QString("Vert"));
+    setText(tr("Vert"));
 	setIcon(QIcon(":/images/vert_color.png"));
 }
 
@@ -755,14 +755,14 @@ bool MLRenderingPerVertexColorAction::isVisibleConditionValid(MeshModel* mm) con
 MLRenderingPerFaceColorAction::MLRenderingPerFaceColorAction(QObject* parent)
     :MLRenderingAction(parent)
 {
-    setText(QString("Face"));
+    setText(tr("Face"));
 	setIcon(QIcon(":/images/face_color.png"));
 }
 
 MLRenderingPerFaceColorAction::MLRenderingPerFaceColorAction(int meshid,QObject* parent)
     :MLRenderingAction(meshid,parent)
 {
-    setText(QString("Face"));
+    setText(tr("Face"));
 	setIcon(QIcon(":/images/face_color.png"));
 }
 
@@ -824,13 +824,13 @@ vcg::Color4b& MLRenderingUserDefinedGeneralColorAction::getColor()
 MLRenderingUserDefinedColorAction::MLRenderingUserDefinedColorAction( MLRenderingData::PRIMITIVE_MODALITY pm,QObject* parent )
     :MLRenderingUserDefinedGeneralColorAction(-1,parent),_pm(pm)
 {
-    setText(QString("User-Def"));
+    setText(tr("User-Def"));
 }
 
 MLRenderingUserDefinedColorAction::MLRenderingUserDefinedColorAction( MLRenderingData::PRIMITIVE_MODALITY pm,int meshid, QObject* parent )
     : MLRenderingUserDefinedGeneralColorAction(meshid,parent),_pm(pm)
 {
-    setText(QString("User-Def"));
+    setText(tr("User-Def"));
 }
 
 MLRenderingUserDefinedColorAction::MLRenderingUserDefinedColorAction(MLRenderingUserDefinedColorAction* origin, QObject * par)
@@ -947,14 +947,14 @@ MLRenderingSelectionAction::MLRenderingSelectionAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
     setIcon(QIcon(":/images/selected.png"));
-    setText(QString("Selection"));
+    setText(tr("Selection"));
 }
 
 MLRenderingSelectionAction::MLRenderingSelectionAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
     setIcon(QIcon(":/images/selected.png"));
-    setText(QString("Selection"));
+    setText(tr("Selection"));
 }
 
 void MLRenderingSelectionAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -983,13 +983,13 @@ bool MLRenderingSelectionAction::isRenderingDataEnabled( const MLRenderingData& 
 MLRenderingPointsDotAction::MLRenderingPointsDotAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-    setText("Dot");
+    setText(tr("Dot"));
 }
 
 MLRenderingPointsDotAction::MLRenderingPointsDotAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText("Dot");
+    setText(tr("Dot"));
 }
 
 void MLRenderingPointsDotAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1018,14 +1018,14 @@ bool MLRenderingPointsDotAction::isRenderingDataEnabled( const MLRenderingData& 
 MLRenderingVertSelectionAction::MLRenderingVertSelectionAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-    setText("Vert Selection");
+    setText(tr("Vert Selection"));
 
 }
 
 MLRenderingVertSelectionAction::MLRenderingVertSelectionAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText("Vert Selection");
+    setText(tr("Vert Selection"));
 }
 
 void MLRenderingVertSelectionAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1054,14 +1054,14 @@ bool MLRenderingVertSelectionAction::isRenderingDataEnabled( const MLRenderingDa
 MLRenderingFaceSelectionAction::MLRenderingFaceSelectionAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-    setText("Face Selection");
+    setText(tr("Face Selection"));
 
 }
 
 MLRenderingFaceSelectionAction::MLRenderingFaceSelectionAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText("Face Selection");
+    setText(tr("Face Selection"));
 }
 
 void MLRenderingFaceSelectionAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1090,13 +1090,13 @@ bool MLRenderingFaceSelectionAction::isRenderingDataEnabled( const MLRenderingDa
 MLRenderingBBoxPerMeshColorAction::MLRenderingBBoxPerMeshColorAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-    setText("Mesh");
+    setText(tr("Mesh"));
 }
 
 MLRenderingBBoxPerMeshColorAction::MLRenderingBBoxPerMeshColorAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText("Mesh");
+    setText(tr("Mesh"));
 }
 
 void MLRenderingBBoxPerMeshColorAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1137,13 +1137,13 @@ void MLRenderingBBoxPerMeshColorAction::setColor( const vcg::Color4b& col )
 MLRenderingBBoxUserDefinedColorAction::MLRenderingBBoxUserDefinedColorAction( QObject* parent )
     :MLRenderingUserDefinedGeneralColorAction(-1,parent)
 {
-    setText("User-Def");
+    setText(tr("User-Def"));
 }
 
 MLRenderingBBoxUserDefinedColorAction::MLRenderingBBoxUserDefinedColorAction( int meshid,QObject* parent )
     : MLRenderingUserDefinedGeneralColorAction(meshid,parent)
 {
-    setText("User-Def");
+    setText(tr("User-Def"));
 }
 
 MLRenderingBBoxUserDefinedColorAction::MLRenderingBBoxUserDefinedColorAction(MLRenderingBBoxUserDefinedColorAction* origin, QObject * par)
@@ -1191,14 +1191,14 @@ MLRenderingEdgeDecoratorAction::MLRenderingEdgeDecoratorAction( QObject* parent 
     :MLRenderingAction(-1,parent)
 {
     setIcon(QIcon(":/images/border.png"));
-    setText("Edge Decorators");
+    setText(tr("Edge Decorators"));
 }
 
 MLRenderingEdgeDecoratorAction::MLRenderingEdgeDecoratorAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
     setIcon(QIcon(":/images/border.png"));
-    setText("Edge Decorators");
+    setText(tr("Edge Decorators"));
 }
 
 
@@ -1230,13 +1230,13 @@ bool MLRenderingEdgeDecoratorAction::isRenderingDataEnabled( const MLRenderingDa
 MLRenderingEdgeBoundaryAction::MLRenderingEdgeBoundaryAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-     setText("Edges Boundary");
+     setText(tr("Edges Boundary"));
 }
 
 MLRenderingEdgeBoundaryAction::MLRenderingEdgeBoundaryAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-     setText("Edges Boundary");
+     setText(tr("Edges Boundary"));
 }
 
 void MLRenderingEdgeBoundaryAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1267,13 +1267,13 @@ bool MLRenderingEdgeBoundaryAction::isRenderingDataEnabled( const MLRenderingDat
 MLRenderingFaceBoundaryAction::MLRenderingFaceBoundaryAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-    setText("Faces Boundary");
+    setText(tr("Faces Boundary"));
 }
 
 MLRenderingFaceBoundaryAction::MLRenderingFaceBoundaryAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText("Faces Boundary");
+    setText(tr("Faces Boundary"));
 }
 
 void MLRenderingFaceBoundaryAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1304,13 +1304,13 @@ bool MLRenderingFaceBoundaryAction::isRenderingDataEnabled( const MLRenderingDat
 MLRenderingEdgeManifoldAction::MLRenderingEdgeManifoldAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-    setText("No 2-Manifold Edges Decorator");
+    setText(tr("No 2-Manifold Edges Decorator"));
 }
 
 MLRenderingEdgeManifoldAction::MLRenderingEdgeManifoldAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText("No 2-Manifold Edges Decorator");
+    setText(tr("No 2-Manifold Edges Decorator"));
 }
 
 void MLRenderingEdgeManifoldAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1341,13 +1341,13 @@ bool MLRenderingEdgeManifoldAction::isRenderingDataEnabled( const MLRenderingDat
 MLRenderingVertManifoldAction::MLRenderingVertManifoldAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-    setText("No 2-Manifold Vertices Decorator");
+    setText(tr("No 2-Manifold Vertices Decorator"));
 }
 
 MLRenderingVertManifoldAction::MLRenderingVertManifoldAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText("No 2-Manifold Vertices Decorator");
+    setText(tr("No 2-Manifold Vertices Decorator"));
 }
 
 void MLRenderingVertManifoldAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1378,13 +1378,13 @@ bool MLRenderingVertManifoldAction::isRenderingDataEnabled( const MLRenderingDat
 MLRenderingTexBorderAction::MLRenderingTexBorderAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-    setText("Texture Borders Decorator");
+    setText(tr("Texture Borders Decorator"));
 }
 
 MLRenderingTexBorderAction::MLRenderingTexBorderAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText("Texture Borders Decorator");
+    setText(tr("Texture Borders Decorator"));
 }
 
 void MLRenderingTexBorderAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1415,13 +1415,13 @@ bool MLRenderingTexBorderAction::isRenderingDataEnabled( const MLRenderingData& 
 MLRenderingDotAction::MLRenderingDotAction( QObject* parent )
     :MLRenderingAction(-1,parent)
 {
-    setText("Dot Decorator");
+    setText(tr("Dot Decorator"));
 }
 
 MLRenderingDotAction::MLRenderingDotAction( int meshid,QObject* parent )
     :MLRenderingAction(meshid,parent)
 {
-    setText("Dot Decorator");
+    setText(tr("Dot Decorator"));
 }
 
 void MLRenderingDotAction::createSisterAction(MLRenderingAction *& sisteract, QObject * par)
@@ -1452,13 +1452,13 @@ bool MLRenderingDotAction::isRenderingDataEnabled( const MLRenderingData& rd ) c
 MLRenderingPointsSizeAction::MLRenderingPointsSizeAction( QObject* parent )
     :MLRenderingFloatAction(-1,parent)
 {
-    setText("Point Size");
+    setText(tr("Point Size"));
 }
 
 MLRenderingPointsSizeAction::MLRenderingPointsSizeAction( int meshid,QObject* parent )
     :MLRenderingFloatAction(meshid,parent)
 {
-    setText("Point Size");
+    setText(tr("Point Size"));
 }
 
 MLRenderingPointsSizeAction::MLRenderingPointsSizeAction(MLRenderingPointsSizeAction* origin, QObject* parent)
@@ -1503,13 +1503,13 @@ float MLRenderingPointsSizeAction::getValueFromRenderingData( const MLRenderingD
 MLRenderingWireWidthAction::MLRenderingWireWidthAction( QObject* parent )
     :MLRenderingFloatAction(-1,parent)
 {
-    setText("Edge Width");
+    setText(tr("Edge Width"));
 }
 
 MLRenderingWireWidthAction::MLRenderingWireWidthAction( int meshid,QObject* parent )
     :MLRenderingFloatAction(meshid,parent)
 {
-    setText("Edge Width");
+    setText(tr("Edge Width"));
 }
 
 MLRenderingWireWidthAction::MLRenderingWireWidthAction(MLRenderingWireWidthAction* origin, QObject* parent)

@@ -72,7 +72,7 @@ SaveSnapshotDialog::~SaveSnapshotDialog()
 
 void SaveSnapshotDialog::on_browseDir_clicked()
 {
-	QFileDialog fd(0,"Choose output directory");
+	QFileDialog fd(0,tr("Choose output directory"));
 	fd.setFileMode(QFileDialog::DirectoryOnly);
 
 	QStringList selection;

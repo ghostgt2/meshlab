@@ -84,7 +84,7 @@ MainWindow::MainWindow() :
 		PM.loadPlugins(QDir(MeshLabApplication::extraPluginsLocation()));
 	}
 	catch (const MLException& e) {
-		QMessageBox::warning(this, "Error while loading plugins.", e.what());
+		QMessageBox::warning(this, tr("Error while loading plugins."), e.what());
 	}
 
 	//disable previously disabled plugins
@@ -200,13 +200,13 @@ void MainWindow::createActions()
 	reloadMeshAct = new QAction(QIcon(":/images/reload.png"), tr("&Reload"), this);
 	reloadMeshAct->setShortcutContext(Qt::ApplicationShortcut);
 	reloadMeshAct->setShortcut(Qt::ALT + Qt::Key_R);
-	reloadMeshAct->setToolTip("Reload Current Layer");
+	reloadMeshAct->setToolTip(tr("Reload Current Layer"));
 	connect(reloadMeshAct, SIGNAL(triggered()), this, SLOT(reload()));
 
 	reloadAllMeshAct = new QAction(QIcon(":/images/reload_all.png"), tr("&Reload All"), this);
 	reloadAllMeshAct->setShortcutContext(Qt::ApplicationShortcut);
 	reloadAllMeshAct->setShortcut(Qt::CTRL + Qt::SHIFT + Qt::Key_R);
-	reloadAllMeshAct->setToolTip("Reload All Layers");
+	reloadAllMeshAct->setToolTip(tr("Reload All Layers"));
 	connect(reloadAllMeshAct, SIGNAL(triggered()), this, SLOT(reloadAllMesh()));
 
 	importRasterAct = new QAction(QIcon(":/images/open.png"), tr("Import Raster..."), this);
@@ -643,7 +643,7 @@ void MainWindow::createMenus()
 	//////////////////// Menu Split/Unsplit from handle
 	handleMenu = new QMenu(this);
 	splitMenu = handleMenu->addMenu(tr("&Split"));
-	unSplitMenu = handleMenu->addMenu("&Close");
+	unSplitMenu = handleMenu->addMenu(tr("&Close"));
 
 	//SearchMenu
 	if (searchButton != NULL)

@@ -39,10 +39,10 @@ SettingDialog::SettingDialog(
 	setModal(true);
 
 	//no need to delete these objects, thanks to qt's parent resource management
-	savebut = new QPushButton("Save",this);
-	resetbut = new QPushButton("Reset",this);
-	applybut = new QPushButton("Apply",this);
-	loadbut = new QPushButton("Load",this);
+	savebut = new QPushButton(tr("Save"),this);
+	resetbut = new QPushButton(tr("Reset"),this);
+	applybut = new QPushButton(tr("Apply"),this);
+	loadbut = new QPushButton(tr("Load"),this);
 	closebut = new QPushButton("Close",this);
 	helpLabel = new QLabel(currentParam.toolTip(),this);
 	helpLabel->setWordWrap(true);

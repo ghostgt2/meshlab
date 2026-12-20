@@ -156,11 +156,11 @@ void RichParameterListFrame::toggleAdvancedParameters()
 {
 	if (areAdvancedParametersVisible) {
 		showHiddenFramePushButton->setText("▼");
-		showHiddenFramePushButton->setToolTip("Show advanced parameters");
+		showHiddenFramePushButton->setToolTip(tr("Show advanced parameters"));
 	}
 	else {
 		showHiddenFramePushButton->setText("▲");
-		showHiddenFramePushButton->setToolTip("Hide advanced parameters");
+		showHiddenFramePushButton->setToolTip(tr("Hide advanced parameters"));
 	}
 	areAdvancedParametersVisible = !areAdvancedParametersVisible;
 	for (const QString& name : advancedParameters) {

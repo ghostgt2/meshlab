@@ -40,7 +40,7 @@ ShotWidget::ShotWidget(
 	// if we have a connection to the current glarea we can setup the additional
 	// button for getting the current view direction.
 	if (gla) {
-		getShotButton = new QPushButton("Get shot", this);
+		getShotButton = new QPushButton(tr("Get shot"), this);
 		getShotButton->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Fixed);
 		hlay->addWidget(getShotButton);
 		widgets.push_back(getShotButton);

@@ -65,7 +65,7 @@ Point3Widget::Point3Widget(
 		vlay->addWidget(getPoint3Combo);
 		widgets.push_back(getPoint3Combo);
 
-		getPoint3Button = new QPushButton("Get", this);
+		getPoint3Button = new QPushButton(tr("Get"), this);
 		getPoint3Button->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 
 		vlay->addWidget(getPoint3Button);

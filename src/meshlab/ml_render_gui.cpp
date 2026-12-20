@@ -258,7 +258,7 @@ void MLRenderingSolidParametersFrame::initGui()
     setAutoFillBackground(true);
     QGridLayout* layout = new QGridLayout();
     _shadingtool = new MLRenderingToolbar(_meshid,this);
-    _shadelab = new QLabel("Shading",this);
+    _shadelab = new QLabel(tr("Shading"),this);
     QFont boldfont;
     boldfont.setBold(true);
     _shadelab->setFont(boldfont);
@@ -271,7 +271,7 @@ void MLRenderingSolidParametersFrame::initGui()
     connect(_shadingtool,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)),this,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)));
 	connect(_shadingtool, SIGNAL(updateRenderingDataAccordingToActions(int,MLRenderingAction*, QList<MLRenderingAction*>&)), this, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)));
 
-    _colorlab = new QLabel("Color",this);
+    _colorlab = new QLabel(tr("Color"),this);
     _colorlab->setFont(boldfont);
     layout->addWidget(_colorlab,1,0,Qt::AlignLeft);
     _colortool = new MLRenderingToolbar(_meshid,this);
@@ -288,7 +288,7 @@ void MLRenderingSolidParametersFrame::initGui()
 	connect(_colortool,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)),this,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)));
 	connect(_colortool, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)), this, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)));
     
-	_backfacelab = new QLabel("Back-Face", this);
+	_backfacelab = new QLabel(tr("Back-Face"), this);
 	_backfacelab->setFont(boldfont);
 	layout->addWidget(_backfacelab, 2, 0, Qt::AlignLeft);
 	_backfacetool = new MLRenderingToolbar(_meshid, this);
@@ -301,7 +301,7 @@ void MLRenderingSolidParametersFrame::initGui()
 	connect(_backfacetool, SIGNAL(updateRenderingDataAccordingToActions(int, const QList<MLRenderingAction*>&)), this, SIGNAL(updateRenderingDataAccordingToActions(int, const QList<MLRenderingAction*>&)));
 	connect(_backfacetool, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)), this, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)));
 
-	_textlab = new QLabel("Texture Coord",this);
+	_textlab = new QLabel(tr("Texture Coord"),this);
     _textlab->setFont(boldfont);
     layout->addWidget(_textlab,3,0,Qt::AlignLeft);
     _texttool = new MLRenderingOnOffToolbar(_meshid,this);
@@ -441,7 +441,7 @@ void MLRenderingWireParametersFrame::initGui()
     setAutoFillBackground(true);
     QGridLayout* layout = new QGridLayout();
     _shadingtool = new MLRenderingToolbar(_meshid,this);
-    _shadelab = new QLabel("Shading",this);
+    _shadelab = new QLabel(tr("Shading"),this);
     QFont boldfont;
     boldfont.setBold(true);
     _shadelab->setFont(boldfont);
@@ -453,7 +453,7 @@ void MLRenderingWireParametersFrame::initGui()
     connect(_shadingtool,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)),this,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)));
 	connect(_shadingtool, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)), this, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)));
 
-    _colorlab = new QLabel("Color",this);
+    _colorlab = new QLabel(tr("Color"),this);
     _colorlab->setFont(boldfont);
     layout->addWidget(_colorlab,1,0,Qt::AlignLeft);
     _colortool = new MLRenderingToolbar(_meshid,this);
@@ -471,7 +471,7 @@ void MLRenderingWireParametersFrame::initGui()
     connect(_colortool,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)),this,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)));
 	connect(_colortool, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)), this, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)));
 
-    QLabel* dimelab = new QLabel("Edge Width",this);
+    QLabel* dimelab = new QLabel(tr("Edge Width"),this);
     dimelab->setFont(boldfont);
     layout->addWidget(dimelab,2,0,Qt::AlignLeft);
     _dimension = new MLRenderingFloatSlider(this);
@@ -483,7 +483,7 @@ void MLRenderingWireParametersFrame::initGui()
     connect(_dimension,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)),this,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)));
 	connect(_dimension, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)), this, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)));
 
-    _wirelab = new QLabel("Polygonal Modality",this);
+    _wirelab = new QLabel(tr("Polygonal Modality"),this);
     _wirelab->setFont(boldfont);
     layout->addWidget(_wirelab,3,0,Qt::AlignLeft);
     _edgetool = new MLRenderingOnOffToolbar(_meshid,this);
@@ -604,7 +604,7 @@ void MLRenderingPointsParametersFrame::initGui()
     setAutoFillBackground(true);
     QGridLayout* layout = new QGridLayout();
     _shadingtool = new MLRenderingToolbar(_meshid,this);
-    _shadelab = new QLabel("Shading",this);
+    _shadelab = new QLabel(tr("Shading"),this);
     QFont boldfont;
     boldfont.setBold(true);
     _shadelab->setFont(boldfont);
@@ -617,7 +617,7 @@ void MLRenderingPointsParametersFrame::initGui()
     connect(_shadingtool,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)),this,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)));
 	connect(_shadingtool, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)), this, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*, QList<MLRenderingAction*>&)));
 
-    _colorlab = new QLabel("Color",this);
+    _colorlab = new QLabel(tr("Color"),this);
     _colorlab->setFont(boldfont);
     layout->addWidget(_colorlab,1,0,Qt::AlignLeft);
     _colortool = new MLRenderingToolbar(_meshid,this);
@@ -635,7 +635,7 @@ void MLRenderingPointsParametersFrame::initGui()
 	connect(_colortool, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*,QList<MLRenderingAction*>&)), this, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*,QList<MLRenderingAction*>&)));
 
 
-    _textlab = new QLabel("Texture Coord",this);
+    _textlab = new QLabel(tr("Texture Coord"),this);
     _textlab->setFont(boldfont);
     layout->addWidget(_textlab,2,0,Qt::AlignLeft);
     _texttool = new MLRenderingOnOffToolbar(_meshid,this);
@@ -644,7 +644,7 @@ void MLRenderingPointsParametersFrame::initGui()
     connect(_texttool,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)),this,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)));
 	connect(_texttool, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)), this, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)));
 
-    QLabel* dimelab = new QLabel("Point Size",this);
+    QLabel* dimelab = new QLabel(tr("Point Size"),this);
     dimelab->setFont(boldfont);
     layout->addWidget(dimelab,3,0,Qt::AlignLeft);
     _dimension = new MLRenderingFloatSlider(_meshid,this);
@@ -740,7 +740,7 @@ void MLRenderingBBoxParametersFrame::initGui()
 {
     setAutoFillBackground(true);
     QGridLayout* layout = new QGridLayout();
-    _colorlab = new QLabel("Color",this);
+    _colorlab = new QLabel(tr("Color"),this);
     QFont boldfont;
     boldfont.setBold(true);
     _colorlab->setFont(boldfont);
@@ -752,7 +752,7 @@ void MLRenderingBBoxParametersFrame::initGui()
     connect(_colortool,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)),this,SIGNAL(updateRenderingDataAccordingToActions(int,const QList<MLRenderingAction*>&)));
 	connect(_colortool, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*,QList<MLRenderingAction*>&)), this, SIGNAL(updateRenderingDataAccordingToActions(int, MLRenderingAction*,QList<MLRenderingAction*>&)));
 
-    _quotedinfolab = new QLabel("Measure Info",this);
+    _quotedinfolab = new QLabel(tr("Measure Info"),this);
     _quotedinfolab->setFont(boldfont);
     layout->addWidget(_quotedinfolab,1,0,Qt::AlignLeft);
     _quotedinfotool = new MLRenderingOnOffToolbar(_meshid,this);
@@ -838,7 +838,7 @@ void MLRenderingDefaultDecoratorParametersFrame::initGui()
 {
     setAutoFillBackground(true);
     QGridLayout* layout = new QGridLayout();
-    QLabel* boundarylab = new QLabel("Boundary Edges",this);
+    QLabel* boundarylab = new QLabel(tr("Boundary Edges"),this);
     QFont boldfont;
     boldfont.setBold(true);
     boundarylab->setFont(boldfont);
@@ -849,7 +849,7 @@ void MLRenderingDefaultDecoratorParametersFrame::initGui()
     connect(_boundearyedgetool,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)),this,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)));
 	connect(_boundearyedgetool, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)), this, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)));
 
-    QLabel* boundaryfacelab = new QLabel("Boundary Faces",this);
+    QLabel* boundaryfacelab = new QLabel(tr("Boundary Faces"),this);
     boundaryfacelab->setFont(boldfont);
     layout->addWidget(boundaryfacelab,1,0,Qt::AlignLeft);
     _boundearyfacetool = new MLRenderingOnOffToolbar(_meshid,this);
@@ -858,7 +858,7 @@ void MLRenderingDefaultDecoratorParametersFrame::initGui()
     connect(_boundearyfacetool,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)),this,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)));
 	connect(_boundearyfacetool, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)), this, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)));
 
-    QLabel* vertmanifoldlab = new QLabel("No-Manif Verts",this);
+    QLabel* vertmanifoldlab = new QLabel(tr("No-Manif Verts"),this);
     vertmanifoldlab->setFont(boldfont);
     layout->addWidget(vertmanifoldlab,2,0,Qt::AlignLeft);
     _vertmanifoldtool = new MLRenderingOnOffToolbar(_meshid,this);
@@ -867,7 +867,7 @@ void MLRenderingDefaultDecoratorParametersFrame::initGui()
     connect(_vertmanifoldtool,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)),this,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)));
 	connect(_vertmanifoldtool, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)), this, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)));
 
-    QLabel* edgemanifoldlab = new QLabel("No-Manif Edges",this);
+    QLabel* edgemanifoldlab = new QLabel(tr("No-Manif Edges"),this);
     edgemanifoldlab->setFont(boldfont);
     layout->addWidget(edgemanifoldlab,3,0,Qt::AlignLeft);
     _edgemanifoldtool = new MLRenderingOnOffToolbar(_meshid,this);
@@ -876,7 +876,7 @@ void MLRenderingDefaultDecoratorParametersFrame::initGui()
     connect(_edgemanifoldtool,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)),this,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)));
 	connect(_edgemanifoldtool, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)), this, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)));
 
-    QLabel* textureborderlab = new QLabel("Texture Border",this);
+    QLabel* textureborderlab = new QLabel(tr("Texture Border"),this);
     textureborderlab->setFont(boldfont);
     layout->addWidget(textureborderlab,4,0,Qt::AlignLeft);
     _texturebordertool = new MLRenderingOnOffToolbar(_meshid,this);
@@ -944,7 +944,7 @@ void MLRenderingSelectionParametersFrame::initGui()
 {
     setAutoFillBackground(true);
     QGridLayout* layout = new QGridLayout();
-    QLabel* vertlab = new QLabel("Selected Vertex",this);
+    QLabel* vertlab = new QLabel(tr("Selected Vertex"),this);
     QFont boldfont;
     boldfont.setBold(true);
     vertlab->setFont(boldfont);
@@ -955,7 +955,7 @@ void MLRenderingSelectionParametersFrame::initGui()
     connect(_vertexseltool,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)),this,SIGNAL(updateRenderingDataAccordingToAction(int,MLRenderingAction*)));
 	connect(_vertexseltool, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)), this, SIGNAL(updateRenderingDataAccordingToAction(int, MLRenderingAction*, bool)));
 
-    QLabel* facelab = new QLabel("Selected Face",this);
+    QLabel* facelab = new QLabel(tr("Selected Face"),this);
     facelab->setFont(boldfont);
     layout->addWidget(facelab,1,0,Qt::AlignLeft);
     _faceseltool = new MLRenderingOnOffToolbar(_meshid,this);

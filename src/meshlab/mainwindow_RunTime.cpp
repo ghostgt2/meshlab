@@ -332,7 +332,7 @@ void MainWindow::updateMenus()
 	if (!filterMenu->actions().isEmpty())
 		updateSubFiltersMenu(GLA() != NULL,notEmptyActiveDoc);
 	lastFilterAct->setEnabled(false);
-	lastFilterAct->setText(QString("Apply filter"));
+	lastFilterAct->setText(tr("Apply filter"));
 	editMenu->setEnabled(!editMenu->actions().isEmpty());
 	updateMenuItems(editMenu,activeDoc);
 	renderMenu->setEnabled(!renderMenu->actions().isEmpty());
@@ -350,7 +350,7 @@ void MainWindow::updateMenus()
 	{
 		if(GLA()->getLastAppliedFilter() != NULL)
 		{
-			lastFilterAct->setText(QString("Apply filter ") + GLA()->getLastAppliedFilter()->text());
+			lastFilterAct->setText(tr("Apply filter ") + GLA()->getLastAppliedFilter()->text());
 			lastFilterAct->setEnabled(true);
 		}
 		
@@ -1105,7 +1105,7 @@ void MainWindow::executeFilter(
 		if(GLA()) {
 			GLA()->setLastAppliedFilter(action);
 		}
-		lastFilterAct->setText(QString("Apply filter ") + action->text());
+		lastFilterAct->setText(tr("Apply filter ") + action->text());
 		lastFilterAct->setEnabled(true);
 
 		
@@ -1428,7 +1428,7 @@ void MainWindow::addShaders()
 		}
 	}
 	if (!errors.isEmpty()){
-		QMessageBox::warning(this, "Error while loading GDP", "Error while loading the following GDP files: \n" + errors);
+		QMessageBox::warning(this, tr("Error while loading GDP"), tr("Error while loading the following GDP files: \n") + errors);
 	}
 
 	//refresh actions of render plugins -> needed to update the shaders menu
@@ -1476,7 +1476,7 @@ void MainWindow::saveProject()
 			for(MeshModel& mp : meshDoc()->meshIterator()) {
 				if (mp.fullName().isEmpty()) {
 					if (firstNotSaved) {
-						QMessageBox::information(this, "Layer(s) not saved",
+						QMessageBox::information(this, tr("Layer(s) not saved"),
 								"Layers must be saved into files before saving the project.\n"
 								"Opening save dialog(s) to save the layer(s)...");
 						firstNotSaved = false;
@@ -1620,7 +1620,7 @@ bool MainWindow::openProject(QString fileName, bool append)
 	}
 	QString warningString = ioPlugin->warningMessageString();
 	if (!warningString.isEmpty()){
-		QMessageBox::warning(this, "Warning", warningString);
+		QMessageBox::warning(this, tr("Warning"), warningString);
 	}
 
 	for (unsigned int i = 0; i < meshList.size(); i++){
@@ -2135,7 +2135,7 @@ bool MainWindow::importMesh(QString fileName)
 
 			if (!warningString.isEmpty() && showWariningDialog){
 				QMessageBox box(this);
-				box.setWindowTitle("Meshlab Opening Warning");
+				box.setWindowTitle(tr("Meshlab Opening Warning"));
 				box.setText(warningString);
 				QCheckBox* cb = new QCheckBox("Do not show this message again for " + extension.toLower() + " format.");
 				box.setCheckBox(cb);
@@ -2163,7 +2163,7 @@ bool MainWindow::importMesh(QString fileName)
 			for (const MeshModel* mm : meshList)
 				meshDoc()->delMesh(mm->id());
 			GLA()->Logf(0, "Error: File %s has not been loaded", qUtf8Printable(fileName));
-			QMessageBox::critical(this, "Meshlab Opening Error", e.what());
+			QMessageBox::critical(this, tr("Meshlab Opening Error"), e.what());
 		}
 		meshDoc()->setBusy(false);
 		qApp->restoreOverrideCursor();
@@ -2221,7 +2221,7 @@ void MainWindow::reloadAllMesh()
 					}
 				}
 				catch (const MLException& e) {
-					QMessageBox::critical(this, "Reload Error", e.what());
+					QMessageBox::critical(this, tr("Reload Error"), e.what());
 				}
 			}
 		}
@@ -2248,7 +2248,7 @@ void MainWindow::reload()
 
 	QString fileName = meshDoc()->mm()->fullName();
 	if (fileName.isEmpty()) {
-		QMessageBox::critical(this, "Reload Error", "Impossible to reload an unsaved mesh model!!");
+		QMessageBox::critical(this, tr("Reload Error"), tr("Impossible to reload an unsaved mesh model!!"));
 		return;
 	}
 
@@ -2273,7 +2273,7 @@ void MainWindow::reload()
 		GLA()->Log(0, ("File reloaded in " + std::to_string(t.elapsed()) + " msec.").c_str());
 	}
 	catch (const MLException& e) {
-		QMessageBox::critical(this, "Reload Error", e.what());
+		QMessageBox::critical(this, tr("Reload Error"), e.what());
 	}
 	meshDoc()->setBusy(false);
 	qApp->restoreOverrideCursor();
@@ -2326,7 +2326,7 @@ bool MainWindow::exportMesh(QString fileName, MeshModel* mod, const bool saveAll
 	QStringList fs = fileName.split(".");
 
 	if(!fileName.isEmpty() && fs.size() < 2) {
-		QMessageBox::warning(this,"Save Error","You must specify file extension!!");
+		QMessageBox::warning(this,tr("Save Error"),tr("You must specify file extension!!"));
 		return false;
 	}
 
@@ -2344,7 +2344,7 @@ bool MainWindow::exportMesh(QString fileName, MeshModel* mod, const bool saveAll
 
 		IOPlugin *pCurrentIOPlugin = PM.outputMeshPlugin(extension);
 		if (pCurrentIOPlugin == 0) {
-			QMessageBox::warning(this, "Unknown type", "File extension not supported!");
+			QMessageBox::warning(this, tr("Unknown type"), tr("File extension not supported!"));
 			return false;
 		}
 		pCurrentIOPlugin->setLog(&meshDoc()->Log);
@@ -2676,7 +2676,7 @@ void MainWindow::updateTexture(int meshid)
 		}
 	}
 	if (sometextnotfound)
-		QMessageBox::warning(this,"Texture error", "Some texture has not been found. Using dummy texture.");
+		QMessageBox::warning(this,tr("Texture error"), tr("Some texture has not been found. Using dummy texture."));
 
 	QDir::setCurrent(cwd);
 }

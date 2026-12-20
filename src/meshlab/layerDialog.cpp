@@ -64,7 +64,7 @@ LayerDialog::LayerDialog(QWidget *parent )
 		_tabw->setVisible(true);
 		groupboxlay->addWidget(_tabw);
 	}
-	_applytovis = new QCheckBox(QString("apply to all visible layers"),this);
+	_applytovis = new QCheckBox(QString(tr("apply to all visible layers")),this);
 	QString tooltip("When the option is activated all the following rendering actions (e.g. activating/deactivating rendering primitives, changing rendering parameters etc.) taken on a single mesh are propagated to all the other visible meshes (e.g. the ones having the \"open eye\" icon on the layer dialog). <br><br> <b>SHORTCUT</b>: SHIFT");
 	_applytovis->setToolTip(tooltip);
 	_applytovis->setLayoutDirection(Qt::RightToLeft);
@@ -159,17 +159,17 @@ void LayerDialog::clickW1()
 		viewState[0] = mw->GLA()->viewToText();
 		isRecording = false;
 		ui->bW1->setText(QChar(0x2460));
-		mw->meshDoc()->Log.log(0, "Stored View #1");
+		mw->meshDoc()->Log.log(0, tr("Stored View #1"));
 	}
 	else if (viewState[0] != "")
 	{
 		QDomDocument doc("StringDoc");
 		doc.setContent(viewState[0]);
 		mw->GLA()->loadViewFromViewStateFile(doc);
-		mw->meshDoc()->Log.log(0, "Restored View #1");
+		mw->meshDoc()->Log.log(0, tr("Restored View #1"));
 	}
 	else
-		mw->meshDoc()->Log.log(0, "No View to Restore");
+		mw->meshDoc()->Log.log(0, tr("No View to Restore"));
 }
 
 void LayerDialog::clickW2()
@@ -179,17 +179,17 @@ void LayerDialog::clickW2()
 		viewState[1] = mw->GLA()->viewToText();
 		isRecording = false;
 		ui->bW2->setText(QChar(0x2461));
-		mw->meshDoc()->Log.log(0, "Stored View #2");
+		mw->meshDoc()->Log.log(0, tr("Stored View #2"));
 	}
 	else if (viewState[1] != "")
 	{
 		QDomDocument doc("StringDoc");
 		doc.setContent(viewState[1]);
 		mw->GLA()->loadViewFromViewStateFile(doc);
-		mw->meshDoc()->Log.log(0, "Restored View #2");
+		mw->meshDoc()->Log.log(0, tr("Restored View #2"));
 	}
 	else
-		mw->meshDoc()->Log.log(0, "No View to Restore");
+		mw->meshDoc()->Log.log(0, tr("No View to Restore"));
 }
 
 void LayerDialog::clickW3()
@@ -199,17 +199,17 @@ void LayerDialog::clickW3()
 		viewState[2] = mw->GLA()->viewToText();
 		isRecording = false;
 		ui->bW3->setText(QChar(0x2462));
-		mw->meshDoc()->Log.log(0, "Stored View #3");
+		mw->meshDoc()->Log.log(0, tr("Stored View #3"));
 	}
 	else if (viewState[2] != "")
 	{
 		QDomDocument doc("StringDoc");
 		doc.setContent(viewState[2]);
 		mw->GLA()->loadViewFromViewStateFile(doc);
-		mw->meshDoc()->Log.log(0, "Restored View #3");
+		mw->meshDoc()->Log.log(0, tr("Restored View #3"));
 	}
 	else
-		mw->meshDoc()->Log.log(0, "No View to Restore");
+		mw->meshDoc()->Log.log(0, tr("No View to Restore"));
 }
 
 void LayerDialog::clickW4()
@@ -219,17 +219,17 @@ void LayerDialog::clickW4()
 		viewState[3] = mw->GLA()->viewToText();
 		isRecording = false;
 		ui->bW4->setText(QChar(0x2463));
-		mw->meshDoc()->Log.log(0, "Stored View #4");
+		mw->meshDoc()->Log.log(0, tr("Stored View #4"));
 	}
 	else if (viewState[3] != "")
 	{
 		QDomDocument doc("StringDoc");
 		doc.setContent(viewState[3]);
 		mw->GLA()->loadViewFromViewStateFile(doc);
-		mw->meshDoc()->Log.log(0, "Restored View #4");
+		mw->meshDoc()->Log.log(0, tr("Restored View #4"));
 	}
 	else
-		mw->meshDoc()->Log.log(0, "No View to Restore");
+		mw->meshDoc()->Log.log(0, tr("No View to Restore"));
 }
 
 void LayerDialog::clickAnimSlower()
@@ -299,7 +299,7 @@ void LayerDialog::clickV1()
 		}
 		isRecording = false;
 		ui->bV1->setText(QChar(0x2460));
-		mw->meshDoc()->Log.log(0, "Stored Visibility #1");
+		mw->meshDoc()->Log.log(0, tr("Stored Visibility #1"));
 	}
 	else if (!visibilityState[0].isEmpty())
 	{
@@ -312,10 +312,10 @@ void LayerDialog::clickV1()
 		updatePerMeshItemVisibility();
 		updatePerMeshItemSelectionStatus();
 		mw->GLA()->update();
-		mw->meshDoc()->Log.log(0, "Restored Visibility #1");
+		mw->meshDoc()->Log.log(0, tr("Restored Visibility #1"));
 	}
 	else
-		mw->meshDoc()->Log.log(0, "No Visibility to Restore");
+		mw->meshDoc()->Log.log(0, tr("No Visibility to Restore"));
 }
 void LayerDialog::clickV2()
 {
@@ -329,7 +329,7 @@ void LayerDialog::clickV2()
 		}
 		isRecording = false;
 		ui->bV2->setText(QChar(0x2461));
-		mw->meshDoc()->Log.log(0, "Stored Visibility #2");
+		mw->meshDoc()->Log.log(0, tr("Stored Visibility #2"));
 	}
 	else if (!visibilityState[1].isEmpty())
 	{
@@ -342,10 +342,10 @@ void LayerDialog::clickV2()
 		updatePerMeshItemVisibility();
 		updatePerMeshItemSelectionStatus();
 		mw->GLA()->update();
-		mw->meshDoc()->Log.log(0, "Restored Visibility #2");
+		mw->meshDoc()->Log.log(0, tr("Restored Visibility #2"));
 	}
 	else
-		mw->meshDoc()->Log.log(0, "No Visibility to Restore");
+		mw->meshDoc()->Log.log(0, tr("No Visibility to Restore"));
 }
 void LayerDialog::clickV3()
 {
@@ -359,7 +359,7 @@ void LayerDialog::clickV3()
 		}
 		isRecording = false;
 		ui->bV3->setText(QChar(0x2462));
-		mw->meshDoc()->Log.log(0, "Stored Visibility #3");
+		mw->meshDoc()->Log.log(0, tr("Stored Visibility #3"));
 	}
 	else if (!visibilityState[2].isEmpty())
 	{
@@ -372,10 +372,10 @@ void LayerDialog::clickV3()
 		updatePerMeshItemVisibility();
 		updatePerMeshItemSelectionStatus();
 		mw->GLA()->update();
-		mw->meshDoc()->Log.log(0, "Restored Visibility #3");
+		mw->meshDoc()->Log.log(0, tr("Restored Visibility #3"));
 	}
 	else
-		mw->meshDoc()->Log.log(0, "No Visibility to Restore");
+		mw->meshDoc()->Log.log(0, tr("No Visibility to Restore"));
 }
 void LayerDialog::clickV4()
 {
@@ -389,7 +389,7 @@ void LayerDialog::clickV4()
 		}
 		isRecording = false;
 		ui->bV4->setText(QChar(0x2463));
-		mw->meshDoc()->Log.log(0, "Stored Visibility #4");
+		mw->meshDoc()->Log.log(0, tr("Stored Visibility #4"));
 	}
 	else if (!visibilityState[3].isEmpty())
 	{
@@ -402,10 +402,10 @@ void LayerDialog::clickV4()
 		updatePerMeshItemVisibility();
 		updatePerMeshItemSelectionStatus();
 		mw->GLA()->update();
-		mw->meshDoc()->Log.log(0, "Restored Visibility #4");
+		mw->meshDoc()->Log.log(0, tr("Restored Visibility #4"));
 	}
 	else
-		mw->meshDoc()->Log.log(0, "No Visibility to Restore");
+		mw->meshDoc()->Log.log(0, tr("No Visibility to Restore"));
 }
 
 void LayerDialog::enterEvent(QEvent* /*event*/)
@@ -882,7 +882,7 @@ void LayerDialog::addDefaultNotes(QTreeWidgetItem * parent, MeshModel *meshModel
 		QFont            f;
 		f.setBold(true);
 		vertItem->setFont(1, f);
-		vertItem->setText(1, QString("Custom Attrs:"));
+		vertItem->setText(1, QString(tr("Custom Attrs:")));
 		parent->addChild(vertItem);
 		updateColumnNumber(vertItem);
 	}

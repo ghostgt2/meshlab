@@ -62,17 +62,17 @@ Matrix44Widget::Matrix44Widget(
 	}
 	this->setValue(paramName, param.value().getMatrix44());
 
-	QLabel* headerL = new QLabel("Matrix:", this);
+	QLabel* headerL = new QLabel(tr("Matrix:"), this);
 	vlay->addWidget(headerL, 0, Qt::AlignTop);
 	widgets.push_back(headerL);
 
 	vlay->addLayout(lay44);
 
-	QPushButton* getMatrixButton = new QPushButton("Read from current layer");
+	QPushButton* getMatrixButton = new QPushButton(tr("Read from current layer"));
 	vlay->addWidget(getMatrixButton);
 	widgets.push_back(getMatrixButton);
 
-	QPushButton* pasteMatrixButton = new QPushButton("Paste from clipboard");
+	QPushButton* pasteMatrixButton = new QPushButton(tr("Paste from clipboard"));
 	vlay->addWidget(pasteMatrixButton);
 	widgets.push_back(pasteMatrixButton);
 

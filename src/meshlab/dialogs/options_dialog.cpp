@@ -119,9 +119,9 @@ void MeshLabOptionsDialog::openSubDialog(QTableWidgetItem* itm)
 void MeshLabOptionsDialog::updateSettings()
 {
 	QStringList slst;
-	slst.push_back("Variable Name");
-	slst.push_back("Variable Value");
-	slst.push_back("Description");
+	slst.push_back(tr("Variable Name"));
+	slst.push_back(tr("Variable Value"));
+	slst.push_back(tr("Description"));
 	
 	tw->setHorizontalHeaderLabels(slst);
 	tw->horizontalHeader()->setStretchLastSection(true);

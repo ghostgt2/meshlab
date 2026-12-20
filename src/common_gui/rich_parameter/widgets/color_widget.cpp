@@ -91,7 +91,7 @@ void ColorWidget::pickColor()
 {
 	QColor tmp = pickcol;
 	auto dialogParam = QColorDialog::DontUseNativeDialog | QColorDialog::ShowAlphaChannel;
-	pickcol = QColorDialog::getColor(pickcol, this->parentWidget(), "Pick a Color", dialogParam);
+	pickcol = QColorDialog::getColor(pickcol, this->parentWidget(), tr("Pick a Color"), dialogParam);
 	if (pickcol.isValid()) {
 		updateColorInfo(ColorValue(pickcol));
 		emit dialogParamChanged();

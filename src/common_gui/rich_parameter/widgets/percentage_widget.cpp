@@ -52,9 +52,9 @@ PercentageWidget::PercentageWidget(
 	percSB->setValue((100 * (initVal - m_min)) / (m_max - m_min));
 	percSB->setDecimals(3);
 	percSB->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Fixed);
-	QLabel* absLab  = new QLabel("<i> <small> world unit</small></i>");
+	QLabel* absLab  = new QLabel(tr("<i> <small> world unit</small></i>"));
 	QLabel* percLab = new QLabel(
-		"<i> <small> perc on" + QString("(%1 .. %2)").arg(m_min).arg(m_max) + "</small></i>");
+		tr("<i> <small> perc on") + QString("(%1 .. %2)").arg(m_min).arg(m_max) + "</small></i>");
 
 	vlay = new QGridLayout();
 	vlay->addWidget(absLab, 0, 0, Qt::AlignHCenter);

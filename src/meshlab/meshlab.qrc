@@ -54,4 +54,7 @@
         <file>images/github-icon.png</file>
         <file>images/reload_all.png</file>
     </qresource>
+    <qresource prefix="/translations">
+        <file>translations/meshlab_zh_TW.qm</file>
+    </qresource>
 </RCC>

@@ -1,23 +1,15 @@
-name: BuildMeshLab
+name: BuildMeshLabWindowsZhTW
 
 on:
-  [push, pull_request]
+  [push, workflow_dispatch]
 
 env:
   QT_VERSION: 5.15.*
-  MAC_CERT: ${{secrets.MACOS_CERT_ID}}
-  MAC_CERT_PSSW: ${{secrets.MACOS_CERTIFICATE_PSSW}}
-  WIN_CERT: ${{secrets.WIN_CERTIFICATE}}
 
 jobs:
   meshlab_build:
-    name: Build MeshLab
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: ['ubuntu-22.04', 'ubuntu-22.04-arm', 'macos-15-intel', 'macos-latest', 'windows-latest']
-        precision: [single_precision, double_precision]
+    name: Build MeshLab (Windows, zh-TW)
+    runs-on: windows-latest
     steps:
     - uses: actions/checkout@v4
       with:
@@ -26,46 +18,18 @@ jobs:
       uses: ./.github/actions/0_setup
       with:
         qt-version: ${{env.QT_VERSION}}
-        use-jurpel-qt-action: ${{matrix.os != 'macos-latest' && runner.os != 'Linux'}}
-    - name: Setup env variables
-      id: envs
-      shell: bash
-      run: |
-        ARCH=$(uname -m)
-        if [ "${{matrix.precision}}" == "double_precision" ]; then
-          echo "artifact_suffix=_double_$ARCH" >> $GITHUB_OUTPUT
-        else
-          echo "artifact_suffix=_$ARCH" >> $GITHUB_OUTPUT
-        fi
-        if [ "${{matrix.os}}" == "macos-latest" ]; then
-          echo "build_options=--use_brew_qt" >> $GITHUB_OUTPUT
-        else
-          echo "build_options=" >> $GITHUB_OUTPUT
-        fi
+        use-jurpel-qt-action: 'true'
     - name: Build
       uses: ./.github/actions/1_build
       with:
         cache-path: src/external/downloads/*
         cache-key: external-libraries
-        build-precision: ${{matrix.precision}}
-        build-options: ${{steps.envs.outputs.build_options}}
+        build-precision: single_precision
         nightly: true
     - name: Deploy
       uses: ./.github/actions/2_deploy
-      with:
-        use-brew-qt: ${{matrix.os == 'macos-latest'}}
-        mac-certificate: ${{ secrets.MACOS_CERTIFICATE }}
-        mac-certificate-id: ${{ secrets.MACOS_CERT_ID }}
-        mac-certificate-pssw: ${{ secrets.MACOS_CERTIFICATE_PSSW }}
-        win-certificate: ${{ secrets.WIN_CERTIFICATE }}
-        win-certificate-pssw: ${{ secrets.WIN_CERTIFICATE_PSSW }}
     - name: Upload MeshLab Portable
       uses: actions/upload-artifact@v4
       with:
-        name: MeshLab_${{ runner.os }}_portable${{steps.envs.outputs.artifact_suffix}}
+        name: MeshLab_Windows_portable_zhTW
         path: install/
-    - name: Upload MeshLab Packages
-      uses: actions/upload-artifact@v4
-      with:
-        name: MeshLab_${{ runner.os }}_packages${{steps.envs.outputs.artifact_suffix}}
-        path: packages/MeshLab*
