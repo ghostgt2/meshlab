@@ -132,6 +132,7 @@ if(NOT DEFINED MESHLAB_PLUGINS) # it may be already defined in parent directory
 		meshlabplugins/io_expe
 		meshlabplugins/io_gltf
 		meshlabplugins/io_json
+		meshlabplugins/io_ma
 		meshlabplugins/io_pdb
 		meshlabplugins/io_tri
 		meshlabplugins/io_txt
