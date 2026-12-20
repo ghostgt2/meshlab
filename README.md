@@ -1,3 +1,16 @@
+## MeshLab 繁體中文版
+
+這是 MeshLab 2025.07 的主介面繁體中文化版本。
+
+- 選單、按鈕與一般操作文字已翻譯為繁體中文
+- Filter 名稱與參數說明、專有名詞（Mesh、Vertex、Face、Polygons、NURBS 等）保留英文
+- Windows 免安裝版請到右邊 Releases 下載，解壓縮後雙擊 meshlab.exe 即可使用
+- 想切回英文介面：設定環境變數 MESHLAB_LANG=en
+
+本專案基於官方 MeshLab，依 GPL-3.0 授權散布。官方專案：https://github.com/cnr-isti-vclab/meshlab
+
+---
+
 # ![MeshLab Logo](src/meshlab/images/eye64.png) MeshLab
 
 
